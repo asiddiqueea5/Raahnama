@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-forest: #1a3329;
+  --color-pine: #2d5a45;
+  --color-cream: #f7f3eb;
+  --color-sand: #e8dfd0;
+  --color-amber: #c96b2e;
+  --color-slate: #1c1c1c;
+  --font-display: var(--font-playfair);
+  --font-body: var(--font-dm-sans);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-slate);
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-amber) 30%, white);
+}
+
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+.gradient-hero {
+  background: linear-gradient(
+    180deg,
+    rgba(26, 51, 41, 0.15) 0%,
+    rgba(26, 51, 41, 0.55) 45%,
+    rgba(26, 51, 41, 0.92) 100%
+  );
+}
+
+.glass-nav {
+  background: color-mix(in srgb, var(--color-cream) 82%, transparent);
+  backdrop-filter: blur(16px);
+}
+
+.section-pad {
+  @apply px-5 py-20 md:px-10 md:py-28 lg:px-16;
+}
