@@ -1,0 +1,45 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Booking {
+  id           String   @id @default(cuid())
+  tripId       String
+  tripName     String
+  customerName String
+  email        String
+  phone        String
+  travelDate   String
+  travelers    Int
+  basePrice    Int
+  discount     Int      @default(0)
+  totalPrice   Int
+  couponCode   String?
+  status       String   @default("confirmed")
+  createdAt    DateTime @default(now())
+  reward       Reward?
+}
+
+model Reward {
+  id           String   @id @default(cuid())
+  bookingId    String   @unique
+  booking      Booking  @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  email        String
+  couponCode   String   @unique
+  rewardType   String
+  rewardLabel  String
+  discountType String
+  discountValue Int
+  expiryDate   DateTime
+  used         Boolean  @default(false)
+  usedAt       DateTime?
+  usedOnBookingId String?
+  createdAt    DateTime @default(now())
+
+  @@index([email, used, expiryDate])
+}

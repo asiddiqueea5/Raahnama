@@ -1,0 +1,4 @@
+import { AdminPlaceholder } from "@/components/admin/placeholder";
+export default function Page() {
+  return <AdminPlaceholder title="Manage Tours" description="Create and edit tour packages" />;
+}

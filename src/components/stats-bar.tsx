@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { stats } from "@/content/site.content";
+import { AnimatedCounter } from "@/components/ui/animated-counter";
 
 export function StatsBar() {
   return (
@@ -16,7 +17,9 @@ export function StatsBar() {
             transition={{ delay: i * 0.08, duration: 0.5 }}
             className="text-center md:text-left"
           >
-            <p className="font-display text-3xl text-forest md:text-4xl">{item.value}</p>
+            <p className="font-display text-3xl text-forest md:text-4xl">
+              <AnimatedCounter value={item.value} />
+            </p>
             <p className="mt-1 text-sm text-slate/65">{item.label}</p>
           </motion.div>
         ))}

@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import { Playfair_Display, DM_Sans } from "next/font/google";
 import { SmoothScroll } from "@/components/smooth-scroll";
+import AuthProvider from "@/components/auth-provider";
 import { siteConfig } from "@/config/site.config";
 import "./globals.css";
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -17,6 +20,7 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: `${siteConfig.name} | ${siteConfig.tagline}`,
   description: siteConfig.description,
   openGraph: {
@@ -34,8 +38,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${playfair.variable} ${dmSans.variable}`}>
       <body className="antialiased">
-        <SmoothScroll>{children}</SmoothScroll>
-      </body>
+  <AuthProvider>
+    <SmoothScroll>{children}</SmoothScroll>
+  </AuthProvider>
+</body>
     </html>
   );
 }

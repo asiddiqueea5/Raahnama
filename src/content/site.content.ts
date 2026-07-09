@@ -220,11 +220,6 @@ export const heroVideos = [
     label: "Kareri Lake",
   },
   {
-    src: "/videos/video-DUV12Bbk0Yl.mp4",
-    poster: "/photos/thumb-DUV12Bbk0Yl.jpg",
-    label: "Upcoming treks",
-  },
-  {
     src: "/videos/video-DZhuc-mhQXQ.mp4",
     poster: "/photos/thumb-DZhuc-mhQXQ.jpg",
     label: "Solo adventures",

@@ -10,6 +10,9 @@ import { Gallery } from "@/components/gallery";
 import { Testimonials } from "@/components/testimonials";
 import { FAQ } from "@/components/faq";
 import { CTABanner } from "@/components/cta-banner";
+import { TrustBadges } from "@/components/trust-badges";
+import { Partners } from "@/components/partners";
+import { ContactSection } from "@/components/contact-section";
 import { Footer } from "@/components/footer";
 import { WhatsAppFab } from "@/components/whatsapp-fab";
 
@@ -23,11 +26,14 @@ export default function Home() {
         <StatsBar />
         <TripCategories />
         <TripsGrid />
+        <TrustBadges />
         <PickupCities />
         <HowItWorks />
         <Gallery />
         <Testimonials />
+        <Partners />
         <FAQ />
+        <ContactSection />
         <CTABanner />
       </main>
       <Footer />

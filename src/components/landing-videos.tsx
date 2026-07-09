@@ -31,7 +31,6 @@ export function LandingVideos() {
             >
               <video
                 src={item.src}
-                poster={item.poster}
                 autoPlay
                 muted
                 loop

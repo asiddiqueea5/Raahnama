@@ -74,17 +74,28 @@ export function TripsGrid() {
                       <p className="mt-1 text-[11px] text-amber">Estimated price, confirm with us</p>
                     )}
                   </div>
-                  <a
-                    href={`https://wa.me/${siteConfig.phonePrimary.replace(/\D/g, "")}?text=${encodeURIComponent(`Hi Raahnamatrips! I am interested in ${trip.name}. Can you share dates and pricing?`)}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={cn(
-                      "shrink-0 rounded-full bg-forest px-4 py-2.5 text-xs font-medium text-cream",
-                      "transition hover:bg-pine"
-                    )}
-                  >
-                    Enquire
-                  </a>
+                  <div className="flex gap-2">
+                    <a
+                      href={`/book/${trip.id}`}
+                      className={cn(
+                        "shrink-0 rounded-full bg-forest px-4 py-2.5 text-xs font-medium text-cream",
+                        "transition hover:bg-pine"
+                      )}
+                    >
+                      Book now
+                    </a>
+                    <a
+                      href={`https://wa.me/${siteConfig.phonePrimary.replace(/\D/g, "")}?text=${encodeURIComponent(`Hi Raahnamatrips! I am interested in ${trip.name}. Can you share dates and pricing?`)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={cn(
+                        "shrink-0 rounded-full border border-forest/20 px-4 py-2.5 text-xs font-medium text-forest",
+                        "transition hover:border-pine hover:text-pine"
+                      )}
+                    >
+                      Enquire
+                    </a>
+                  </div>
                 </div>
               </div>
             </motion.article>
